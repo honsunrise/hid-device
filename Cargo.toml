@@ -4,12 +4,11 @@ resolver = "3"
 
 [package]
 name = "hid-device"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.101"
 license = "Apache-2.0"
 description = "Pure-Rust USB HID 1.11 Report Descriptor parser, bit-exact report codec, cross-platform HID device I/O, hotplug engine, and Gamepad abstraction"
-homepage = "https://github.com/honsunrise/hid-device"
 repository = "https://github.com/honsunrise/hid-device"
 keywords = ["hid", "usb", "gamepad", "descriptor", "hardware"]
 categories = ["hardware-support", "os", "parsing"]
@@ -29,7 +28,7 @@ default = []
 nsh = ["dep:nsh-core"]
 
 [dependencies]
-nsh-core = { version = "0.11.1", default-features = false, optional = true }
+nsh-core = { version = "0.12.0", default-features = false, optional = true }
 serde = { version = "1", features = ["derive"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
