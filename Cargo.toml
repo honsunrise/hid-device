@@ -1,0 +1,43 @@
+[workspace]
+members = [".", "crates/nsh-hid"]
+resolver = "3"
+
+[package]
+name = "hid-device"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Pure-Rust USB HID 1.11 Report Descriptor parser, bit-exact report codec, cross-platform HID device I/O, hotplug engine, and Gamepad abstraction"
+homepage = "https://github.com/honsunrise/hid-device"
+repository = "https://github.com/honsunrise/hid-device"
+keywords = ["hid", "usb", "gamepad", "descriptor", "hardware"]
+categories = ["hardware-support", "os", "parsing"]
+readme = "README.md"
+exclude = [
+  "crates/*",
+  ".github/*",
+  "devenv.*",
+  ".clippy.toml",
+  ".rustfmt.toml",
+  ".taplo.toml",
+  "rust-toolchain.toml",
+]
+
+[features]
+default = []
+nsh = ["dep:nsh-core"]
+
+[dependencies]
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"
